@@ -37,3 +37,10 @@ Reboot the VM with `reboot`. Once the VM is at the login prompt you should be ab
 6. Create the Ansible user: `sudo useradd`
 7. Give the Ansible user passwordless sudo: `echo "ansible-admin ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/ansible-admin` and `sudo chmod 0440 /etc/sudoers.d/ansible-admin`.
 
+## Install Docker
+
+1. SSH to io-admin
+2. su to ansible-admin
+3. Edit `/opt/TDG-ansible/hosts/hosts-io` and add the new node information under the [new_nodes] section. 
+4. Check /etc/hosts to make sure the new node has been added there. If it's not there add it. 
+5. run `ansible-playbook /opt/TDG-ansible/playbook/new_node/new_node_docker.yml`
