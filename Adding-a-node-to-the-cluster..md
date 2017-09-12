@@ -3,17 +3,24 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 ## Create VM
 
 1. Create VM on CloudSigma. Refer to TDG-CloudSigma VM Inventory for individual VM specs.
-2. To create primary HDD, clone CentOS image from CloudSigma library. Rename and resize drive accordingly.
-3. Log in using default CloudSigma credentials. Change password. **Use high-complexity password and _never_ use this account.**
-4. Create the general admin account. `echo "io-admin ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/io-admin` followed by` chmod 0440 /etc/sudoers.d/io-admin` (Username on dev cluster is `info-admin`.)
+2. To create primary HDD, clone CentOS 7.3 Server image from CloudSigma library. Rename and resize drive accordingly.
+3. Log in using default CloudSigma credentials. You should be prompted to change the password on first login, if not change the password immediately after logging in with the default password. **Use high-complexity password and _never_ use this account.**
+4. Create the Ansible account. `echo "ansible-admin ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/ansible-admin` followed by` chmod 0440 /etc/sudoers.d/ansible-admin`
+5. Switch to the ansible-admin account. `sudo su - ansible-admin`
+6. Create the .ssh directory `mkdir .ssh` and enter the directory `cd .ssh`.
+7. Copy the ansible-admin authorized_key to the directory. The simplest way to do this is to open the key with vim on any other machine in the cluster, then copy/paste it's contents to the same file on the new server.
+8. Once the file has been created, change the permissions on it `chmod 600 authorized_key`
+9. Leave the directory `cd ..` and set permissions on the .ssh directory `chmod 700 .ssh`.
+10 Test the key by connecting to the new machine from io-admin as ansible-admin `ssh ansible-admin@192.168.14.xxx`. You should now be able to connect without a password.
 5. Modify `/etc/hostname` to reflect specific VM.
 6. Modify `/etc/hosts` as desired (This will be updated via Ansible later.)
 7. Run nmtui. Rename Wired Ethernet Adapter to eth1 and configure network settings for specific VM.
 8. Create your personal username (admins only): `useradd -d /home/USERNAME -m USERNAME`.
 9. Set your password: `passwd USERNAME`.
 10. Give your admin username passwordless sudo: `echo "USERNAME ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/USERNAME` followed by` chmod 0440 /etc/sudoers.d/USERNAME`.
+11. 
 
-## Configure SSH Access
+## Run the Ansible Prep playbook
 
 SSH on CloudSigma is finicky. If you add your key and attach to a VM it might import your key but, more often than not, it will not set the permissions correctly, preventing you from logging in. 
 
