@@ -15,7 +15,7 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 11. Test the key by connecting to the new machine from io-admin as ansible-admin `ssh ansible-admin@192.168.14.xxx`. You should now be able to connect without a password.
 12. Modify `/etc/hostname` to reflect specific VM.
 13. Modify `/etc/hosts` as desired (This will be updated via Ansible later.) 
-14. Create your personal username (admins only): `useradd -d /home/USERNAME -m USERNAME`.
+14. Create your personal username (admins only): `useradd USERNAME`.
 15. Set your password: `passwd USERNAME`.
 16. Give your admin username passwordless sudo: `echo "USERNAME ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/USERNAME` followed by` chmod 0440 /etc/sudoers.d/USERNAME`.
 17. Switch to your account `sudo su - USERNAME`.
