@@ -16,14 +16,14 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 12. Modify `/etc/hostname` to reflect specific VM.
 13. Modify `/etc/hosts` as desired (This will be updated via Ansible later.) 
 14. Create your personal username (admins only): `useradd USERNAME`.
-15. Set your password: `passwd USERNAME`.
-16. Give your admin username passwordless sudo: `echo "USERNAME ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/USERNAME` followed by` chmod 0440 /etc/sudoers.d/USERNAME`.
+15. Set your password: `sudo passwd USERNAME`.
+16. Give your admin username passwordless sudo: `echo "USERNAME ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/USERNAME` followed by`sudo chmod 0440 /etc/sudoers.d/USERNAME`.
 17. Switch to your account `sudo su - USERNAME`.
 18. Create the .ssh directory `mkdir .ssh` and enter the directory `cd .ssh`.
 19. Copy your authorized_key to the directory. The simplest way to do this is to open the key with vim on any other machine in the cluster, then copy/paste it's contents to the same file on the new server.
-20. Once the file has been created, change the permissions on it `chmod 600 authorized_key`
+20. Once the file has been created, change the permissions on it `chmod 600 authorized_keys`
 21. Leave the directory `cd ..` and set permissions on the .ssh directory `chmod 700 .ssh`.
-22. Test the key by connecting to the new machine from io-admin with your username `ssh USERNAME@192.168.14.xxx`. You should now be able to connect without a password.
+22. Test the key by connecting to the new machine from your desktop. You should now be able to connect without a password.
 23. Update the system packages `sudo yum update`. Reboot once the update has completed.
 
 ## Run the Ansible Prep playbook
