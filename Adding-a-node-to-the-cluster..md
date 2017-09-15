@@ -24,16 +24,16 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 20. Once the file has been created, change the permissions on it `chmod 600 authorized_keys`
 21. Leave the directory `cd ..` and set permissions on the .ssh directory `chmod 700 .ssh`.
 22. Test the key by connecting to the new machine from your desktop. You should now be able to connect without a password.
-23. Update the system packages `sudo yum update`. Reboot once the update has completed.
 
 ## Run the Ansible Prep playbook
 
 1. log into io-admin and switch to the ansible-admin user `sudo su - ansible-admin`
 2. Edit the hosts file at /opt/TDG-ansible/hosts/hosts-io and add the new server's information in the [new_nodes] section of the hosts file. 
+3. Edit the hosts file at /etc/hosts on io-admin and add the new server to the hosts file. Ansible will use this to resolve the address of the new host when running the playbook. Missing this step will cause the playbook to fail.
 3. Enter the playbooks/new_node directory `cd  /opt/TDG-ansible/playbooks/new_node`
 4. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_prep.yml --check`
 5. If there are no errors, run the prep playbook with `ansible-playbook new_node_prep.yml`
-
+6. Once the playbook has completed successfully, update the machine `sudo yum update` and reboot once the updates have installed.
 
 ## 
 SSH on CloudSigma is finicky. If you add your key and attach to a VM it might import your key but, more often than not, it will not set the permissions correctly, preventing you from logging in. 
