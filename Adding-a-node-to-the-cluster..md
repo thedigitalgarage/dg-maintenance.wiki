@@ -5,7 +5,7 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 1. Create VM on CloudSigma. Refer to TDG-CloudSigma VM Inventory for individual VM specs.
 2. To create primary HDD, clone CentOS 7.3 Server image from CloudSigma library. Rename and resize drive accordingly.
 3. Log in using default CloudSigma credentials. You should be prompted to change the password on first login, if not change the password immediately after logging in with the default password. **Use high-complexity password and _never_ use this account.**
-4. Run nmtui. Rename Wired Ethernet Adapter to eth1 and configure network settings for specific VM. Once the network information is in place restart networking `sudo systemctl restart network`
+4. Run `sudo nmtui`. Rename Wired Ethernet Adapter to eth1 and configure network settings for specific VM. Once the network information is in place restart networking `sudo systemctl restart network`
 5. Create the Ansible account `sudo useradd ansible-admin` and give it password-less sudo privileges on the server `echo "ansible-admin ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/ansible-admin` followed by `sudo chmod 0440 /etc/sudoers.d/ansible-admin`
 6. Switch to the ansible-admin account. `sudo su - ansible-admin`
 7. Create the .ssh directory `mkdir .ssh` and enter the directory `cd .ssh`.
