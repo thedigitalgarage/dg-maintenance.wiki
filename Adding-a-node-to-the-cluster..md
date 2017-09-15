@@ -15,7 +15,7 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 11. Test the key by connecting to the new machine from io-admin as ansible-admin `ssh ansible-admin@192.168.14.xxx`. You should now be able to connect without a password.
 12. Modify `/etc/hostname` to reflect specific VM.
 13. Modify `/etc/hosts` as desired (This will be updated via Ansible later.) 
-14. Create your personal username (admins only): `useradd USERNAME`.
+14. Create your personal username (admins only): `sudo useradd USERNAME`.
 15. Set your password: `sudo passwd USERNAME`.
 16. Give your admin username passwordless sudo: `echo "USERNAME ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/USERNAME` followed by`sudo chmod 0440 /etc/sudoers.d/USERNAME`.
 17. Switch to your account `sudo su - USERNAME`.
@@ -34,6 +34,7 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 4. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_prep.yml --check`
 5. If there are no errors, run the prep playbook with `ansible-playbook new_node_prep.yml`
 6. Once the playbook has completed successfully, update the machine `sudo yum update` and reboot once the updates have installed.
+7. Once rebooted, log in with your account and set the password for io-admin `sudo passwd io-admin`. This account can be used directly on console through CloudSigma in the event ssh is unavailable on any of the machines. 
 
 ## 
 SSH on CloudSigma is finicky. If you add your key and attach to a VM it might import your key but, more often than not, it will not set the permissions correctly, preventing you from logging in. 
