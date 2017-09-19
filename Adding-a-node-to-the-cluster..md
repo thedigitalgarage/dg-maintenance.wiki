@@ -41,7 +41,7 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 From io-admin 
 
 1. Switch to the ansible-admin user `sudo su - ansible-admin`
-2. Enter the playbooks/new_node directory `sudo cd /opt/TDG-ansible/playbooks/new_node`
+2. Enter the playbooks/new_node directory `cd /opt/TDG-ansible/playbooks/new_node`
 3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_docker.yml --check`
 4. If there are no errors, run the Docker installation/config playbook with `ansible-playbook new_node_docker.yml`
 
@@ -50,6 +50,6 @@ From io-admin
 From io-admin 
 
 1. Switch to the ansible-admin user `sudo su - ansible-admin`
-2. Enter the playbooks/new_node directory `sudo cd /opt/TDG-ansible/playbooks/new_node`
-3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_openshift.yml --check`
-4. If there are no errors, run the Docker installation/config playbook with `ansible-playbook new_node_openshift.yml`
+2. Enter the Openshift Ansible directory `cd /opt/openshift-ansible/playbooks/byo`
+3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook config.yml --check`
+4. If there are no errors, run the Openshift installation playbook with `ansible-playbook config.yml`
