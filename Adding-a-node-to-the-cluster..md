@@ -34,20 +34,17 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 4. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_prep.yml --check`
 5. If there are no errors, run the prep playbook with `ansible-playbook new_node_prep.yml`
 6. Once the playbook has completed successfully, update the machine `sudo yum update` and reboot once the updates have installed.
-7. Once rebooted, log in with your account and set the password for io-admin `sudo passwd io-admin`. This account can be used directly on console through CloudSigma in the event ssh is unavailable on any of the machines. 
+7. Once rebooted, log in with your account and set the password for io-admin `sudo passwd io-admin` using the standard password for io-admin. This account can be used directly on console through CloudSigma in the event ssh is unavailable on any of the machines.
 
-## 
-SSH on CloudSigma is finicky. If you add your key and attach to a VM it might import your key but, more often than not, it will not set the permissions correctly, preventing you from logging in. 
+## Install Docker and configure storage
 
-1. Confirm your SSH key has been copied to _**/home/USERNAME/.ssh/authorized_keys**_.
-2. Confirm your permission level on the .ssh directory is set to 700 and everything inside it is set to 600.
-3. Confirm that the owner of .ssh and authorized_keys is the user in whose home directory they are located.
-4. Run `sudo sed -i "s/RSAAuthentication no/RSAAuthentication yes/g" /etc/ssh/sshd_config` to enable RSA Authentication.
-5. Run `sudo sed -i "s/PubkeyAuthentication no/PubkeyAuthentication yes/g" /etc/ssh/sshd_config` to enable Pubkey Authentication.
-6. Run `sudo sed -i "s/PasswordAuthentication yes/PasswordAuthentication no/g" /etc/ssh/sshd_config` to disable Password Authentication.
-7. Restart the SSHD service: `sudo systemctl restart sshd.service`.
+From io-admin 
 
-Reboot the VM with `reboot`. Once the VM is at the login prompt you should be able to log in via ssh using your key.
+1. Switch to the ansible-admin user `sudo su - ansible-admin`
+2. Enter the playbooks/new_node directory `sudo cd /opt/TDG-ansible/playbooks/new_node`
+3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_docker.yml --check`
+4. If there are no errors, run the prep playbook with `ansible-playbook new_node_docker.yml`
+
 
 ## Install Prerequisites
 
