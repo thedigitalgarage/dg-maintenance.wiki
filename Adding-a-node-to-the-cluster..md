@@ -36,30 +36,20 @@ If the needs arises to add another node to the Digital Garage cluster, you will 
 6. Once the playbook has completed successfully, update the machine `sudo yum update` and reboot once the updates have installed.
 7. Once rebooted, log in with your account and set the password for io-admin `sudo passwd io-admin` using the standard password for io-admin. This account can be used directly on console through CloudSigma in the event ssh is unavailable on any of the machines.
 
-## Install Docker and configure storage
+## Install Docker
 
 From io-admin 
 
 1. Switch to the ansible-admin user `sudo su - ansible-admin`
 2. Enter the playbooks/new_node directory `sudo cd /opt/TDG-ansible/playbooks/new_node`
 3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_docker.yml --check`
-4. If there are no errors, run the prep playbook with `ansible-playbook new_node_docker.yml`
+4. If there are no errors, run the Docker installation/config playbook with `ansible-playbook new_node_docker.yml`
 
+## Install Openshift
 
-## Install Prerequisites
+From io-admin 
 
-1. Install base packages: `sudo yum install git bind-utils iptables-services bridge-utils bash-completion ntp ntpdate ntp-doc mlocate multitail vim mc tree pyOpenSSL nano net-tools wget`
-2. Update system packages: `sudo yum update`
-3. Reboot.
-4. Install EPEL repository: `sudo yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`
-5. Disable EPEL repo globally: `sudo sed -i -e "s/^enabled=1/enabled=0/" /etc/yum.repos.d/epel.repo`
-6. Create the Ansible user: `sudo useradd`
-7. Give the Ansible user passwordless sudo: `echo "ansible-admin ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/ansible-admin` and `sudo chmod 0440 /etc/sudoers.d/ansible-admin`.
-
-## Install Docker
-
-1. SSH to io-admin
-2. su to ansible-admin
-3. Edit `/opt/TDG-ansible/hosts/hosts-io` and add the new node information under the [new_nodes] section. 
-4. Check /etc/hosts to make sure the new node has been added there. If it's not there add it. 
-5. run `ansible-playbook /opt/TDG-ansible/playbook/new_node/new_node_docker.yml`
+1. Switch to the ansible-admin user `sudo su - ansible-admin`
+2. Enter the playbooks/new_node directory `sudo cd /opt/TDG-ansible/playbooks/new_node`
+3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook new_node_openshift.yml --check`
+4. If there are no errors, run the Docker installation/config playbook with `ansible-playbook new_node_openshift.yml`
