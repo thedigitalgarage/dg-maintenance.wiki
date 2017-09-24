@@ -50,6 +50,6 @@ From io-admin
 From io-admin 
 
 1. Switch to the ansible-admin user `sudo su - ansible-admin`
-2. Enter the Openshift Ansible directory `cd /opt/openshift-ansible/playbooks/byo`
-3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook config.yml --check`
-4. If there are no errors, run the Openshift installation playbook with `ansible-playbook config.yml`
+2. Enter the Openshift Ansible directory `cd /opt/openshift-ansible/playbooks/byo/openshift-node`
+3. Do a test run of the playbook to make sure everything up to this point has been set up correctly `ansible-playbook scaleup.yml --check`
+4. If there are no errors, run the Openshift installation playbook with `ansible-playbook scaleup.yml`
